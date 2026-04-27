@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Security Flashcards</title>
+  <link rel="stylesheet" href="anki_shared.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <div id="eyebrow" class="eyebrow">Security lecture deck</div>
+        <h1 id="pageTitle">Network Security Flashcards</h1>
+        <p id="pageSubtitle"></p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong id="totalCardsTop">0</strong>
+          <span>Total cards</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="currentCardTop">1 / 1</strong>
+          <span>Current position</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="topicCountTop">0</strong>
+          <span>Topic groups</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button id="studyViewBtn" class="button-active" type="button">Study mode</button>
+      <button id="overviewViewBtn" class="button-secondary" type="button">All cards overview</button>
+      <a class="button-link button-secondary" href="index.html">All lecture decks</a>
+    </div>
+
+    <section id="studySection">
+      <div class="dashboard">
+        <section class="panel">
+          <div class="panel-content">
+            <div class="deck-meta">
+              <span class="meta-chip" id="progressChip">Card 1 / 1</span>
+              <span class="meta-chip" id="topicChip">Topic</span>
+              <span class="meta-chip" id="referenceChip">PDF page 1</span>
+            </div>
+
+            <div class="flashcard-shell">
+              <article class="flashcard" id="flashcard" tabindex="0" aria-live="polite">
+                <section class="card-face card-front">
+                  <span class="card-label">Question</span>
+                  <div class="card-main">
+                    <h2 class="card-question" id="cardQuestion">Loading...</h2>
+                  </div>
+                  <div class="card-footer">
+                    <span>Click the card or press Space to flip it.</span>
+                    <span id="frontCardId">Card #1</span>
+                  </div>
+                </section>
+
+                <section class="card-face card-back">
+                  <span class="card-label">Answer</span>
+                  <div class="card-main">
+                    <ul class="card-answer" id="cardAnswer"></ul>
+                  </div>
+                  <div class="card-footer">
+                    <span id="backReference">Reference: PDF page 1</span>
+                    <span id="backCardId">Card #1</span>
+                  </div>
+                </section>
+              </article>
+            </div>
+
+            <p class="study-note">
+              Keyboard shortcuts: <strong>Space</strong> flips, <strong>Left/Right</strong> move between cards,
+              <strong>O</strong> opens the overview.
+            </p>
+
+            <div class="controls">
+              <button id="prevBtn" class="button-secondary" type="button">Previous</button>
+              <button id="flipBtn" class="button-accent" type="button">Show answer</button>
+              <button id="nextBtn" class="button-secondary" type="button">Next</button>
+              <button id="shuffleBtn" type="button">Shuffle deck</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel reference-panel">
+          <div class="panel-content">
+            <div class="reference-head">
+              <div>
+                <h2>Slide Reference</h2>
+                <p>The current card shows the extracted lecture slide as a JPG so the answer stays next to its source.</p>
+              </div>
+              <div class="reference-actions">
+                <button id="zoomSlideBtn" class="button-secondary" type="button">Expand slide</button>
+                <a id="openSlideBtn" class="button-link" href="slides_07/slide-01.jpg" target="_blank" rel="noopener noreferrer">Open JPG</a>
+                <a id="openPdfBtn" class="button-link button-secondary" href="07 - Network Security.pdf" target="_blank" rel="noopener noreferrer">Open PDF page</a>
+              </div>
+            </div>
+
+            <div class="reference-box">
+              <strong id="referenceTitle">Current source</strong>
+              <p id="referenceText">PDF page 1</p>
+            </div>
+
+            <div class="slide-frame">
+              <img id="slideImage" class="slide-image" src="slides_07/slide-01.jpg" alt="Network security slide preview" />
+            </div>
+
+            <p class="preview-fallback">
+              The preview uses the first referenced slide for each card. Use the PDF link if you want the original page in the lecture file.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="overviewSection" class="panel overview-panel hidden">
+      <div class="panel-content">
+        <div class="overview-head">
+          <div>
+            <h2>All Cards</h2>
+            <p>Search by topic, question, answer text, or slide reference and jump back into study mode from any card.</p>
+          </div>
+          <div class="overview-tools">
+            <input id="searchInput" class="search-input" type="search" placeholder="Search cards, topics, answers, pages..." aria-label="Search cards" />
+          </div>
+        </div>
+
+        <div id="overviewStats" class="overview-stats"></div>
+        <div id="overviewList" class="overview-list"></div>
+      </div>
+    </section>
+
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Expanded slide preview">
+      <div class="lightbox-inner">
+        <div class="lightbox-head">
+          <strong id="lightboxTitle">Lecture slide</strong>
+          <button id="closeLightboxBtn" class="button-secondary" type="button">Close</button>
+        </div>
+        <div class="lightbox-image-wrap">
+          <img id="lightboxImage" class="lightbox-image" src="slides_07/slide-01.jpg" alt="Expanded lecture slide preview" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.deckConfig = {
+      pageTitle: "Network Security Flashcards",
+      eyebrow: "Lecture 07",
+      pageSubtitle: 'A lightweight Anki-style study page based on <strong>07 - Network Security.pdf</strong>. Flip cards, search the overview, and keep the relevant lecture slide open while you study.',
+      pdfFile: "07 - Network Security.pdf",
+      slidePrefix: "slides_07",
+      cards: [
+        { id: 1, topic: "Network Basics", question: "What are the main layers in the TCP/IP suite according to the lecture?", answer: ["The application layer handles high-level protocols for network applications.", "The transport layer provides end-to-end communication services for applications.", "The Internet layer handles communication across networks, and the link layer manages communication inside a local network."], ref: "PDF page 3", previewPage: 3 },
+        { id: 2, topic: "Network Basics", question: "What does the link layer do, and what identifies interfaces in the local network?", answer: ["The link layer encapsulates network-layer packets into frames, regulates access to the shared medium, transmits frames, and performs error detection on the receiver side.", "MAC addresses identify host network interfaces inside the local network.", "The lecture frames this layer as the one concerned with communication within the same network segment."], ref: "PDF page 4", previewPage: 4 },
+        { id: 3, topic: "Network Basics", question: "What are the core properties of IP in the network layer?", answer: ["IP is responsible for addressing, routing, and packet delivery across networks.", "It is unreliable, so packets may be lost, reordered, or contain errors.", "The lecture highlights IPv4 with 32-bit addresses, IPv6 with 128-bit addresses, and the fact that some IP addresses are private."], ref: "PDF page 5", previewPage: 5 },
+        { id: 4, topic: "Network Basics", question: "What does a routing table do?", answer: ["Routers connect multiple networks and forward packets between them.", "Each router keeps a routing table that chooses the next hop based on the destination IP address.", "Routing tables may be static or updated dynamically with routing protocols such as OSPF or BGP."], ref: "PDF page 6", previewPage: 6 },
+        { id: 5, topic: "Transport Layer", question: "What are the main properties and use cases of UDP?", answer: ["UDP is connectionless, lightweight, and unreliable.", "Data may be lost, duplicated, or arrive out of order, and only limited error spotting is provided by the UDP checksum.", "The lecture mentions real-time applications like VoIP or streaming and simple query-response protocols like DNS."], ref: "PDF page 7", previewPage: 7 },
+        { id: 6, topic: "Transport Layer", question: "What are the main properties of TCP?", answer: ["TCP is connection-oriented and reliable.", "It uses a three-way handshake, retransmits lost or modified data when needed, and reorders data before giving it to applications.", "Hosts maintain a transmission control block for each open TCP connection."], ref: "PDF page 8", previewPage: 8 },
+        { id: 7, topic: "Routing and NAT", question: "What is Source NAT (SNAT)?", answer: ["SNAT lets hosts with private IP addresses communicate over the Internet using a public IP address on the router.", "The router replaces the outgoing packet's source IP and usually the source port.", "The router keeps a NAT-table mapping from the generated public tuple back to the original internal host."], ref: "PDF page 22", previewPage: 22 },
+        { id: 8, topic: "Routing and NAT", question: "What is Destination NAT (DNAT), also called port forwarding?", answer: ["DNAT lets external hosts start a connection toward a machine inside a private network.", "Traffic aimed at a chosen port on the router's public IP is forwarded to an internal machine.", "The lecture explicitly describes this as port forwarding."], ref: "PDF page 23", previewPage: 23 },
+        { id: 9, topic: "ARP", question: "What is the purpose of ARP?", answer: ["ARP translates Internet-layer addresses into link-layer addresses.", "In practice it maps IPv4 addresses to MAC addresses in networks such as Ethernet or Wi-Fi.", "The lecture notes that IPv6 uses NDP instead, optionally with the SEND security extension."], ref: "PDF pages 25-26", previewPage: 25 },
+        { id: 10, topic: "ARP", question: "Why is ARP spoofing possible, and what can it cause?", answer: ["ARP has no authentication, so any host on the network can reply to an ARP request.", "Timing matters because the first answer is accepted.", "If the attacker impersonates the default gateway, the victim's traffic can pass through the attacker in a man-in-the-middle attack."], ref: "PDF page 27", previewPage: 27 },
+        { id: 11, topic: "ARP", question: "What role does the ARP cache play in spoofing attacks?", answer: ["Hosts cache IP-to-MAC mappings learned from previous ARP responses.", "The entry lifetime depends on the operating system, and some systems may even cache answers to requests sent by other hosts.", "Spoofed replies can therefore poison the cache and affect traffic until the cached entry expires or is replaced."], ref: "PDF page 28", previewPage: 28 },
+        { id: 12, topic: "ARP", question: "Which defenses against ARP spoofing are mentioned?", answer: ["Static ARP entries can be configured by an administrator, though this is practical only on small stable networks.", "Dynamic ARP inspection can be used on wired switched networks by classifying switch ports as trusted or untrusted.", "The slide also notes that detection is easy when a received ARP response conflicts with a cached mapping."], ref: "PDF page 29", previewPage: 29 },
+        { id: 13, topic: "Spoofing", question: "What is IP spoofing, and what is it commonly used for?", answer: ["In IP spoofing, the attacker sends packets with the victim's source IP address.", "The lecture highlights denial-of-service attacks and fake single request-response exchanges such as DNS spoofing or TCP reset.", "It can be implemented with raw sockets."], ref: "PDF page 31", previewPage: 31 },
+        { id: 14, topic: "Spoofing", question: "What countermeasures against IP spoofing does the lecture present?", answer: ["Ingress filtering blocks incoming packets whose source address should belong to the protected organization.", "Egress filtering at ISPs blocks outgoing packets whose source addresses do not belong to that provider's customers.", "Reverse-path forwarding generalizes the idea and can be implemented by routers along the path."], ref: "PDF page 32", previewPage: 32 },
+        { id: 15, topic: "Spoofing", question: "What is UDP spoofing and why is it easy to perform?", answer: ["UDP spoofing means crafting a UDP datagram with a fake source IP address.", "It is easy because UDP has no connection state to verify who is sending.", "The lecture mentions flood or amplification attacks on UDP-based protocols such as NTP and DNS."], ref: "PDF page 33", previewPage: 33 },
+        { id: 16, topic: "TCP Attacks", question: "How does the TCP three-way handshake work at a high level?", answer: ["Before data can be exchanged, client and server complete a three-way handshake.", "Both sides generate random initial sequence numbers and acknowledge the other side's value.", "Each side creates a transmission control block recording the connection state."], ref: "PDF page 35", previewPage: 35 },
+        { id: 17, topic: "TCP Attacks", question: "What is a SYN flood attack?", answer: ["A SYN flood is a denial-of-service attack that aims to exhaust the server's resources.", "The attacker sends many SYN packets without completing the TCP handshake, creating half-open connections.", "The server allocates state for these connections and usually releases it only after a timeout."], ref: "PDF page 36", previewPage: 36 },
+        { id: 18, topic: "TCP Attacks", question: "Which countermeasures against SYN flood are presented?", answer: ["One option is reusing half-open connection slots by closing the oldest one when a new SYN arrives.", "Another option is SYN cookies, where the server delays creating the TCB until it receives a valid ACK.", "With SYN cookies, the server encodes enough state into the sequence numbers to validate the client later."], ref: "PDF page 37", previewPage: 37 },
+        { id: 19, topic: "TCP Attacks", question: "What is TCP session hijacking, and what does the attacker need?", answer: ["The goal is to inject data into an existing TCP connection.", "The attacker needs the client port, the sequence number of the endpoint they want to impersonate, and the ability to spoof that endpoint's IP address.", "In-path attackers can obtain the necessary data by sniffing traffic and can often block the real sender to win the race."], ref: "PDF page 38", previewPage: 38 },
+        { id: 20, topic: "TCP Attacks", question: "What is a TCP reset attack?", answer: ["It is a special session-hijacking attack whose purpose is to terminate an active TCP connection.", "The attacker sends a packet with the RST flag and a valid sequence number.", "The lecture mentions the Great Firewall of China as an example of this technique in censorship."], ref: "PDF page 39", previewPage: 39 },
+        { id: 21, topic: "DNS", question: "What kinds of information does DNS store?", answer: ["DNS associates information with domain names.", "The record type determines what information is stored.", "The slide explicitly lists A for IPv4 addresses, AAAA for IPv6 addresses, and MX for mail-exchange servers."], ref: "PDF page 41", previewPage: 41 },
+        { id: 22, topic: "DNS", question: "What are the roles of the stub resolver, recursive resolver, and authoritative nameserver?", answer: ["The stub resolver is the operating-system component that resolves names on behalf of applications.", "A recursive resolver, such as one operated by the client's ISP, resolves incoming recursive DNS queries by interacting with authoritative nameservers.", "Authoritative nameservers maintain DNS information for the domain names in their own DNS zone."], ref: "PDF page 42", previewPage: 42 },
+        { id: 23, topic: "DNS", question: "What does the lecture highlight about DNS message structure?", answer: ["The DNS header includes fields such as the transaction identifier and counters for questions, answers, authority records, and additional records.", "The question section contains records with fields such as QNAME, QTYPE, and QCLASS.", "Answer, authority, and additional sections contain resource records with fields including NAME, TYPE or CLASS, and TTL."], ref: "PDF pages 43-45", previewPage: 43 },
+        { id: 24, topic: "DNS", question: "What is DNS spoofing, and what are the attacker's goals?", answer: ["The attacker forges a DNS response containing fake resource records.", "This can redirect a domain name to an attacker-controlled IP address.", "If caching is involved, the fake result can poison the cache and affect later queries until the TTL expires."], ref: "PDF page 46", previewPage: 46 },
+        { id: 25, topic: "DNS", question: "What does an attacker need for DNS spoofing to work?", answer: ["The attacker needs to know the source port and transaction ID used by the query, for example by sniffing traffic.", "Brute-forcing only the transaction ID may be feasible, while also brute-forcing the source port is much harder.", "The attacker must also be able to spoof the source IP address of the forged response."], ref: "PDF page 47", previewPage: 47 },
+        { id: 26, topic: "DNS", question: "How do DNSSEC, DoH, and DoT defend DNS traffic?", answer: ["DNSSEC signs DNS entries to guarantee authenticity and integrity through records such as RRSIG and DNSKEY, but it does not provide confidentiality.", "Its trust model depends on verifying a chain of trust up to the root DNS zone.", "DoH and DoT wrap DNS traffic in HTTPS or TLS over TCP and provide confidentiality, integrity, and authenticity."], ref: "PDF page 48", previewPage: 48 },
+        { id: 27, topic: "Firewalls", question: "What is a firewall according to the lecture?", answer: ["A firewall is a network-based security system that monitors and filters incoming and outgoing traffic according to a configurable policy.", "It typically separates a trusted network from an untrusted one such as the Internet.", "The lecture focuses on transport-layer firewalls in the form of packet filters."], ref: "PDF page 50", previewPage: 50 },
+        { id: 28, topic: "Firewalls", question: "How does packet filtering work?", answer: ["A packet filter applies rules to packets and decides whether to accept or drop them.", "Rules can inspect many packet fields.", "Rules are checked in order, and when none matches, the default policy applies, such as default drop or default accept."], ref: "PDF page 51", previewPage: 51 },
+        { id: 29, topic: "Firewalls", question: "What does stateful packet filtering add over simple packet filtering?", answer: ["Stateful packet filtering tracks the state of established connections.", "This simplifies policies that allow bidirectional traffic, can identify related connections on other ports, and supports NAT.", "The lecture's example explicitly accepts responses of established TCP connections."], ref: "PDF page 55", previewPage: 55 },
+        { id: 30, topic: "Firewalls", question: "What is Netfilter in Linux?", answer: ["Netfilter is the stateful packet filter built into the Linux kernel.", "It also supports network address translation and packet mangling.", "It can be configured with iptables or its successor nftables."], ref: "PDF page 56", previewPage: 56 },
+        { id: 31, topic: "Firewalls", question: "What are Netfilter hooks?", answer: ["Netfilter defines hooks in the kernel packet-processing path where filtering or mangling may happen.", "The lecture shows prerouting, input, forward, output, and postrouting hooks.", "These hooks determine whether the packet is headed to the firewall itself, generated by it, or merely forwarded through it."], ref: "PDF page 57", previewPage: 57 },
+        { id: 32, topic: "Firewalls", question: "How are tables and chains used in Netfilter?", answer: ["Hooks are not used directly; rules are arranged into tables and chains.", "Tables group rules by purpose, such as filter, nat, and mangle.", "Chains are ordered rule lists that can be associated with hooks and executed sequentially by the kernel."], ref: "PDF page 58", previewPage: 58 },
+        { id: 33, topic: "Firewalls", question: "What does the iptables rules example illustrate?", answer: ["The example sets a default DROP policy on the FORWARD chain and then adds explicit rules for established traffic, ICMP, HTTP to a server, LAN Internet access, DNAT, and SNAT.", "It also shows that DNAT in PREROUTING happens before FORWARD, so forwarding rules must use the post-DNAT destination address.", "The example ties together filtering and NAT in one firewall configuration."], ref: "PDF page 60", previewPage: 60 },
+        { id: 34, topic: "Firewalls", question: "Why are iptables rulesets hard to maintain?", answer: ["Netfilter behavior is context-dependent, so a single rule does not fully explain its effect.", "Rules in later chains must take earlier transformations such as NAT into account.", "Order matters, because ACCEPT and DROP rules can interact in non-obvious ways."], ref: "PDF page 61", previewPage: 61 }
+      ]
+    };
+  </script>
+  <script src="anki_shared.js"></script>
+</body>
+</html>

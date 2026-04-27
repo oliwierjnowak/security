@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Lecture Decks</title>
+  <style>
+    :root {
+      --bg: #f8fbff;
+      --panel: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --border: #dbeafe;
+      --shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
+      --radius: 24px;
+      --pill: 999px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #ffffff, var(--bg));
+      color: var(--ink);
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 18px 52px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: var(--pill);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(2.1rem, 5vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 0 0 26px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 1.04rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 14px;
+    }
+
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: var(--pill);
+      background: #eff6ff;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: var(--pill);
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    .button-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+    }
+
+    .button-secondary {
+      background: #ffffff;
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="eyebrow">Security lecture decks</div>
+    <h1>Study Pages for Lectures 05, 06, and 07</h1>
+    <p class="lead">
+      Each lecture has its own Anki-style page with flashcards, a searchable overview, and extracted slide JPG previews.
+      Open any deck below to study that lecture directly.
+    </p>
+
+    <section class="grid">
+      <article class="card">
+        <div class="top">
+          <span class="chip">Lecture 05</span>
+          <span class="chip">Authentication</span>
+        </div>
+        <h2>Authentication Flashcards</h2>
+        <p>Password storage, OTPs, biometrics, MFA, and single sign-on with slide-linked study cards.</p>
+        <div class="actions">
+          <a class="button button-primary" href="authentication_anki.html">Open deck</a>
+          <a class="button button-secondary" href="05_Authentication.pdf">Open PDF</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <span class="chip">Lecture 06</span>
+          <span class="chip">Access Control</span>
+        </div>
+        <h2>Access Control and Containers</h2>
+        <p>Reference monitors, ACLs, DAC vs MAC, UNIX permissions, namespaces, cgroups, seccomp, and virtualization.</p>
+        <div class="actions">
+          <a class="button button-primary" href="access_control_anki.html">Open deck</a>
+          <a class="button button-secondary" href="06 - Access Control and Containers.pdf">Open PDF</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <span class="chip">Lecture 07</span>
+          <span class="chip">Network Security</span>
+        </div>
+        <h2>Network Security Flashcards</h2>
+        <p>IP, ARP, NAT, spoofing, TCP attacks, DNS, firewalls, packet filtering, and Netfilter.</p>
+        <div class="actions">
+          <a class="button button-primary" href="network_security_anki.html">Open deck</a>
+          <a class="button button-secondary" href="07 - Network Security.pdf">Open PDF</a>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

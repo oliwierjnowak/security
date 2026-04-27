@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Access Control and Containers Flashcards</title>
+  <link rel="stylesheet" href="anki_shared.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <div id="eyebrow" class="eyebrow">Security lecture deck</div>
+        <h1 id="pageTitle">Access Control and Containers Flashcards</h1>
+        <p id="pageSubtitle"></p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong id="totalCardsTop">0</strong>
+          <span>Total cards</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="currentCardTop">1 / 1</strong>
+          <span>Current position</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="topicCountTop">0</strong>
+          <span>Topic groups</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button id="studyViewBtn" class="button-active" type="button">Study mode</button>
+      <button id="overviewViewBtn" class="button-secondary" type="button">All cards overview</button>
+      <a class="button-link button-secondary" href="index.html">All lecture decks</a>
+    </div>
+
+    <section id="studySection">
+      <div class="dashboard">
+        <section class="panel">
+          <div class="panel-content">
+            <div class="deck-meta">
+              <span class="meta-chip" id="progressChip">Card 1 / 1</span>
+              <span class="meta-chip" id="topicChip">Topic</span>
+              <span class="meta-chip" id="referenceChip">PDF page 1</span>
+            </div>
+
+            <div class="flashcard-shell">
+              <article class="flashcard" id="flashcard" tabindex="0" aria-live="polite">
+                <section class="card-face card-front">
+                  <span class="card-label">Question</span>
+                  <div class="card-main">
+                    <h2 class="card-question" id="cardQuestion">Loading...</h2>
+                  </div>
+                  <div class="card-footer">
+                    <span>Click the card or press Space to flip it.</span>
+                    <span id="frontCardId">Card #1</span>
+                  </div>
+                </section>
+
+                <section class="card-face card-back">
+                  <span class="card-label">Answer</span>
+                  <div class="card-main">
+                    <ul class="card-answer" id="cardAnswer"></ul>
+                  </div>
+                  <div class="card-footer">
+                    <span id="backReference">Reference: PDF page 1</span>
+                    <span id="backCardId">Card #1</span>
+                  </div>
+                </section>
+              </article>
+            </div>
+
+            <p class="study-note">
+              Keyboard shortcuts: <strong>Space</strong> flips, <strong>Left/Right</strong> move between cards,
+              <strong>O</strong> opens the overview.
+            </p>
+
+            <div class="controls">
+              <button id="prevBtn" class="button-secondary" type="button">Previous</button>
+              <button id="flipBtn" class="button-accent" type="button">Show answer</button>
+              <button id="nextBtn" class="button-secondary" type="button">Next</button>
+              <button id="shuffleBtn" type="button">Shuffle deck</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel reference-panel">
+          <div class="panel-content">
+            <div class="reference-head">
+              <div>
+                <h2>Slide Reference</h2>
+                <p>The current card shows the extracted lecture slide as a JPG so the answer stays next to its source.</p>
+              </div>
+              <div class="reference-actions">
+                <button id="zoomSlideBtn" class="button-secondary" type="button">Expand slide</button>
+                <a id="openSlideBtn" class="button-link" href="slides_06/slide-01.jpg" target="_blank" rel="noopener noreferrer">Open JPG</a>
+                <a id="openPdfBtn" class="button-link button-secondary" href="06 - Access Control and Containers.pdf" target="_blank" rel="noopener noreferrer">Open PDF page</a>
+              </div>
+            </div>
+
+            <div class="reference-box">
+              <strong id="referenceTitle">Current source</strong>
+              <p id="referenceText">PDF page 1</p>
+            </div>
+
+            <div class="slide-frame">
+              <img id="slideImage" class="slide-image" src="slides_06/slide-01.jpg" alt="Access control slide preview" />
+            </div>
+
+            <p class="preview-fallback">
+              The preview uses the first referenced slide for each card. Use the PDF link if you want the original page in the lecture file.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="overviewSection" class="panel overview-panel hidden">
+      <div class="panel-content">
+        <div class="overview-head">
+          <div>
+            <h2>All Cards</h2>
+            <p>Search by topic, question, answer text, or slide reference and jump back into study mode from any card.</p>
+          </div>
+          <div class="overview-tools">
+            <input id="searchInput" class="search-input" type="search" placeholder="Search cards, topics, answers, pages..." aria-label="Search cards" />
+          </div>
+        </div>
+
+        <div id="overviewStats" class="overview-stats"></div>
+        <div id="overviewList" class="overview-list"></div>
+      </div>
+    </section>
+
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Expanded slide preview">
+      <div class="lightbox-inner">
+        <div class="lightbox-head">
+          <strong id="lightboxTitle">Lecture slide</strong>
+          <button id="closeLightboxBtn" class="button-secondary" type="button">Close</button>
+        </div>
+        <div class="lightbox-image-wrap">
+          <img id="lightboxImage" class="lightbox-image" src="slides_06/slide-01.jpg" alt="Expanded lecture slide preview" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.deckConfig = {
+      pageTitle: "Access Control and Containers Flashcards",
+      eyebrow: "Lecture 06",
+      pageSubtitle: 'A lightweight Anki-style study page based on <strong>06 - Access Control and Containers.pdf</strong>. Flip cards, search the overview, and keep the relevant lecture slide open while you study.',
+      pdfFile: "06 - Access Control and Containers.pdf",
+      slidePrefix: "slides_06",
+      cards: [
+        { id: 1, topic: "Access Control Basics", question: "What is access control, and what are subjects, objects, and access rights?", answer: ["Access control is the decision to permit or deny a subject access to system objects.", "Subjects are entities that access resources, such as users or processes.", "Objects are protected resources such as files or peripherals, and access rights define allowed actions like read, write, execute, create, or delete."], ref: "PDF page 2", previewPage: 2 },
+        { id: 2, topic: "Access Control Basics", question: "What is a reference monitor?", answer: ["A reference monitor is the component that authorizes or denies access requests to system objects.", "The lecture gives the file-system enforcement component of an operating system as an example.", "It is the enforcement point for the security policy."], ref: "PDF page 3", previewPage: 3 },
+        { id: 3, topic: "Access Control Basics", question: "Which properties should a reference monitor have?", answer: ["It must be non-bypassable, so every access request passes through it.", "It should be verifiable, meaning its correct policy enforcement can be analyzed and tested.", "The slide set also frames the reference monitor as a trusted component whose enforcement must be dependable."], ref: "PDF pages 3-4", previewPage: 4 },
+        { id: 4, topic: "Access Control Models", question: "What is an access control matrix?", answer: ["An access control matrix stores rights in a table where rows represent subjects and columns represent objects.", "Each cell contains the access rights that a specific subject has over a specific object.", "The lecture notes that the model was proposed by Lampson in 1971."], ref: "PDF page 5", previewPage: 5 },
+        { id: 5, topic: "Access Control Models", question: "How do ACLs and capabilities differ?", answer: ["ACLs are object-centered: each object has a list, and the monitor checks whether the requesting subject appears on that object's list.", "Capabilities are subject-centered: a capability is an unforgeable token defining its holder's privileges.", "ACLs rely on authentication because the system needs to know the user, while capabilities can be checked by validating only the token."], ref: "PDF page 6", previewPage: 6 },
+        { id: 6, topic: "Access Control Models", question: "How do delegation and revocation differ in ACL and capability systems?", answer: ["In ACL systems, delegation means asking an owner or administrator to grant rights to another subject, and revocation means modifying the relevant ACL entries.", "In capability systems, delegation can happen by passing the capability at runtime to another subject.", "Revocation is harder with capabilities and needs extra bookkeeping, such as tracking revoked tokens or dealing with capabilities that cover multiple resources."], ref: "PDF page 7", previewPage: 7 },
+        { id: 7, topic: "Access Control Models", question: "What is the difference between MAC and DAC?", answer: ["Mandatory Access Control uses a centrally defined policy managed by a trusted administrator.", "Subjects cannot override that policy, for example by delegating rights unless the policy allows it.", "Discretionary Access Control lets subjects delegate, revoke, or modify access rights for objects they control, such as objects they own or access through capabilities."], ref: "PDF page 8", previewPage: 8 },
+        { id: 8, topic: "Access Control Models", question: "What is role-based access control?", answer: ["RBAC groups subjects into roles that represent sets of users with similar access rights.", "Permissions are assigned to roles, and roles are assigned to subjects.", "Roles may also be organized hierarchically so higher roles inherit the access rights of roles below them."], ref: "PDF pages 9-10", previewPage: 9 },
+        { id: 9, topic: "Formal Policies", question: "What problem is the Bell-LaPadula model designed to solve?", answer: ["Bell-LaPadula is used in government and military settings to protect confidentiality.", "Subjects and objects have security levels and categories.", "It prevents forbidden information flows between levels and categories."], ref: "PDF page 11", previewPage: 11 },
+        { id: 10, topic: "Formal Policies", question: "What are the Bell-LaPadula read and write rules?", answer: ["A subject may read an object only if the object's level is the same or lower and its categories are a subset of the subject's clearance categories.", "This is the 'no read up' rule.", "A subject may write an object only if the object's level is the same or higher and its categories are a superset of the subject's clearance categories, which is the 'no write down' rule."], ref: "PDF page 11", previewPage: 11 },
+        { id: 11, topic: "Formal Policies", question: "What are conditional policies and the Biba model?", answer: ["Conditional policies can depend on conditions such as time or context, for example office location or office hours.", "The Biba model is the dual of Bell-LaPadula and focuses on integrity instead of confidentiality.", "Its core rule is 'no read down, no write up'."], ref: "PDF page 14", previewPage: 14 },
+        { id: 12, topic: "Formal Policies", question: "What are separation of duty and the Chinese Wall policy?", answer: ["Separation of duty requires multiple different people to participate in a sensitive task, such as two authorized signers for large payments.", "The Chinese Wall policy mitigates conflicts of interest inside an organization.", "It prevents information flow between subjects and objects when that would place the same person on opposite sides of a conflict."], ref: "PDF page 15", previewPage: 15 },
+        { id: 13, topic: "UNIX Permissions", question: "How are file permissions organized in the UNIX file system?", answer: ["Every file has an owner and a group.", "Permissions are stored as three triads: one for the owner, one for the file's group, and one for all other users.", "Each triad uses read, write, and execute rights."], ref: "PDF page 17", previewPage: 17 },
+        { id: 14, topic: "UNIX Permissions", question: "What is the superuser in UNIX-like systems?", answer: ["The superuser is a special account with full privileges, usually called root with user identifier 0.", "It can perform any file-system operation regardless of ordinary permissions.", "Many systems forbid direct root login and instead allow authorized users to run commands with sudo, configured through /etc/sudoers."], ref: "PDF page 18", previewPage: 18 },
+        { id: 15, topic: "UNIX Permissions", question: "What do symbolic and octal permission notation represent?", answer: ["Symbolic notation uses three characters for each permission triad, such as rwx r-x ---.", "Each position states whether read, write, or execute is allowed.", "Octal notation compresses those triads into digits such as 750."], ref: "PDF page 19", previewPage: 19 },
+        { id: 16, topic: "UNIX Permissions", question: "Which permission triad applies when a user accesses a file?", answer: ["If the user owns the file, the owner triad applies.", "Otherwise, if the user belongs to the file's group, the group triad applies.", "If neither is true, the 'others' triad applies, and owner permissions win even if the owner is also in the file's group."], ref: "PDF page 20", previewPage: 20 },
+        { id: 17, topic: "UNIX Permissions", question: "How should the sample ls output be interpreted?", answer: ["For the file '-rwxr-x--- 1 mauro sp ... foo', user mauro has read, write, and execute rights.", "A user in group sp who is not mauro has read and execute rights.", "A user who is neither mauro nor in group sp has no access rights."], ref: "PDF page 21", previewPage: 21 },
+        { id: 18, topic: "UNIX Permissions", question: "What are RUID, EUID, and SUID in UNIX processes?", answer: ["The real user ID identifies the user who started the process.", "The effective user ID is the one used for access-control checks.", "The saved user ID stores the previous effective ID so it can be restored after controlled privilege changes."], ref: "PDF page 22", previewPage: 22 },
+        { id: 19, topic: "UNIX Permissions", question: "What do the setuid and setgid bits do?", answer: ["They are delegation mechanisms placed on binary programs.", "With setuid, the process EUID becomes the owner of the program file; with setgid, the effective group becomes the file's group.", "In symbolic notation, the execute slot shows s or S depending on whether the file is executable."], ref: "PDF page 23", previewPage: 23 },
+        { id: 20, topic: "UNIX Permissions", question: "Why does the passwd program use the setuid bit?", answer: ["The password file /etc/shadow can only be read or modified by root.", "Users still need to change their own passwords, so passwd is owned by root and has the setuid bit set.", "That lets any user run passwd with root privileges while the program itself restricts what each user may modify."], ref: "PDF page 24", previewPage: 24 },
+        { id: 21, topic: "UNIX Permissions", question: "How do seteuid and setuid differ when changing user IDs?", answer: ["seteuid(newId) changes only the effective user ID.", "For privileged processes it can set any new ID, while unprivileged processes are limited to current RUID, EUID, or SUID values.", "setuid(newId) is similar, but for privileged processes it also changes RUID and SUID, so once root privileges are dropped they cannot be recovered."], ref: "PDF page 25", previewPage: 25 },
+        { id: 22, topic: "UNIX Permissions", question: "How do permission bits affect files and directories differently?", answer: ["For files, read allows reading contents, write allows modification, and execute allows execution.", "For directories, read lets you list contents, execute lets you traverse the directory, and write together with execute lets you create, delete, or rename entries.", "The slide also highlights special bits such as setgid on directories and the sticky bit."], ref: "PDF page 27", previewPage: 27 },
+        { id: 23, topic: "Containers", question: "What are namespaces in Linux?", answer: ["Namespaces are the foundation of Linux OS-level virtualization.", "They wrap global system resources so processes inside a namespace see an isolated instance while changes stay invisible outside.", "The unshare command can create new namespaces and start a program inside them."], ref: "PDF page 31", previewPage: 31 },
+        { id: 24, topic: "Containers", question: "Which kinds of namespaces are mentioned, and what do they isolate?", answer: ["The lecture lists MNT, PID, NET, IPC, UTS, cgroups, and user namespaces.", "Examples include isolating mount points, process IDs, networking resources, IPC objects, hostnames, cgroup views, and user or capability identities.", "One important consequence is that uid 0 inside a container can map to an unprivileged user outside the container."], ref: "PDF page 32", previewPage: 32 },
+        { id: 25, topic: "Containers", question: "Why is chroot alone not a strong isolation mechanism?", answer: ["chroot creates a so-called chroot jail.", "The superuser can escape the chroot jail in several ways.", "It also does not close file descriptors that were opened before the chroot call, which may still provide access to files outside the jail."], ref: "PDF page 33", previewPage: 33 },
+        { id: 26, topic: "Containers", question: "What are cgroups used for?", answer: ["Cgroups organize processes into hierarchical groups.", "They let administrators limit and monitor resources such as CPU time, memory, and network bandwidth.", "They can be configured through the cgroup virtual filesystem or helper tools such as cgcreate and cgexec."], ref: "PDF page 35", previewPage: 35 },
+        { id: 27, topic: "Containers", question: "What is seccomp, and what are its two modes?", answer: ["Seccomp lets a process make a one-way transition into a secure state where only explicitly allowed system calls can be used.", "In strict mode only read, write, exit, and sigreturn are permitted.", "In filter mode a BPF program decides the action for each syscall, and this can be exposed through libraries such as libseccomp or JSON profiles in Docker and Kubernetes."], ref: "PDF page 36", previewPage: 36 },
+        { id: 28, topic: "Containers", question: "How do Linux capabilities and hypervisors reduce over-privilege?", answer: ["Linux capabilities split traditional root privileges into smaller independently manageable units, which reduces the need for setuid binaries; the lecture uses ping with CAP_NET_RAW as an example.", "Hypervisors add virtualization support below the guest kernel and can run either directly on hardware as type 1 or as a hosted process as type 2.", "The slides also explain privilege rings, with userspace in ring 3, kernels in ring 0, and modern virtualization support at ring -1 for hypervisors."], ref: "PDF pages 37-41", previewPage: 40 }
+      ]
+    };
+  </script>
+  <script src="anki_shared.js"></script>
+</body>
+</html>
