@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authentication Flashcards</title>
+  <style>
+    :root {
+      --bg-top: #ffffff;
+      --bg-bottom: #ffffff;
+      --paper: #ffffff;
+      --paper-strong: #f8fbff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-strong: #1d4ed8;
+      --secondary: #eff6ff;
+      --secondary-soft: rgba(37, 99, 235, 0.08);
+      --border: #dbeafe;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+      position: relative;
+    }
+
+    body::before {
+      display: none;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 18px 42px;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0 10px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+
+    .stat-pill {
+      min-width: 120px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .stat-pill span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    button,
+    .button-link {
+      border: 0;
+      border-radius: var(--radius-pill);
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--accent);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button:hover,
+    .button-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .button-secondary {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .button-accent {
+      background: var(--accent);
+    }
+
+    .button-active {
+      background: var(--accent-strong);
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(520px, 1.28fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-content {
+      padding: 22px;
+    }
+
+    .deck-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .flashcard-shell {
+      perspective: 1500px;
+      margin-bottom: 18px;
+    }
+
+    .flashcard {
+      position: relative;
+      min-height: 390px;
+      transform-style: preserve-3d;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      backface-visibility: hidden;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-front {
+      background: #ffffff;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #2563eb, #1d4ed8);
+      color: #eff6ff;
+    }
+
+    .card-label {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: #eff6ff;
+      color: var(--accent);
+    }
+
+    .card-back .card-label {
+      background: rgba(255, 255, 255, 0.14);
+      color: #eff6ff;
+    }
+
+    .card-main {
+      flex: 1;
+      display: grid;
+      align-content: center;
+      gap: 18px;
+    }
+
+    .card-question {
+      margin: 0;
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      line-height: 1.2;
+    }
+
+    .card-answer {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+      line-height: 1.55;
+      font-size: 1rem;
+    }
+
+    .card-answer li::marker {
+      color: #bfdbfe;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      color: inherit;
+      font-size: 0.92rem;
+      opacity: 0.9;
+    }
+
+    .study-note {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .reference-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 14px;
+    }
+
+    .reference-head h2,
+    .overview-head h2 {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .reference-head p,
+    .overview-head p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .reference-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .reference-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    .reference-box p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .reference-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .slide-frame {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 620px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #eff6ff;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      cursor: zoom-in;
+    }
+
+    .slide-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.72);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .lightbox-inner {
+      width: min(1500px, 96vw);
+      max-height: 94vh;
+      background: #ffffff;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.2);
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lightbox-head strong {
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .lightbox-image-wrap {
+      display: grid;
+      place-items: center;
+      min-height: 0;
+      overflow: auto;
+      background: #eff6ff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    .lightbox-image {
+      width: 100%;
+      height: auto;
+      max-height: calc(94vh - 110px);
+      object-fit: contain;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .preview-fallback {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .overview-panel {
+      margin-top: 18px;
+    }
+
+    .overview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .overview-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      width: min(320px, 100%);
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .search-input:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.18);
+      outline-offset: 2px;
+    }
+
+    .overview-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .overview-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .overview-card {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 12px;
+      animation: fadeUp 280ms ease both;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .overview-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    .overview-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .overview-card ul li + li {
+      margin-top: 6px;
+    }
+
+    .overview-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mini-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #eff6ff;
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      margin: 0;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      color: var(--muted);
+      background: #f8fbff;
+      border: 1px dashed var(--border);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .slide-frame {
+        min-height: 460px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .app-shell {
+        padding: 18px 12px 28px;
+      }
+
+      .panel-content {
+        padding: 18px;
+      }
+
+      .flashcard {
+        min-height: 420px;
+      }
+
+      .card-face {
+        padding: 20px;
+      }
+
+      .slide-frame {
+        min-height: 300px;
+        padding: 6px;
+      }
+
+      .lightbox {
+        padding: 10px;
+      }
+
+      .lightbox-inner {
+        width: 100%;
+        max-height: 96vh;
+        padding: 12px;
+      }
+
+      .overview-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Security lecture deck</div>
+        <h1>Authentication Flashcards</h1>
+        <p>
+          A lightweight Anki-style study page based on <strong>05_Authentication.pdf</strong>.
+          Flip cards, jump through the set, search the full overview, and keep the relevant slide open while you study.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong id="totalCardsTop">0</strong>
+          <span>Total cards</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="currentCardTop">1 / 1</strong>
+          <span>Current position</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="topicCountTop">0</strong>
+          <span>Topic groups</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button id="studyViewBtn" class="button-active" type="button">Study mode</button>
+      <button id="overviewViewBtn" class="button-secondary" type="button">All cards overview</button>
+    </div>
+
+    <section id="studySection">
+      <div class="dashboard">
+        <section class="panel">
+          <div class="panel-content">
+            <div class="deck-meta">
+              <span class="meta-chip" id="progressChip">Card 1 / 1</span>
+              <span class="meta-chip" id="topicChip">Topic</span>
+              <span class="meta-chip" id="referenceChip">PDF page 1</span>
+            </div>
+
+            <div class="flashcard-shell">
+              <article class="flashcard" id="flashcard" tabindex="0" aria-live="polite">
+                <section class="card-face card-front">
+                  <span class="card-label">Question</span>
+                  <div class="card-main">
+                    <h2 class="card-question" id="cardQuestion">Loading...</h2>
+                  </div>
+                  <div class="card-footer">
+                    <span>Click the card or press Space to flip it.</span>
+                    <span id="frontCardId">Card #1</span>
+                  </div>
+                </section>
+
+                <section class="card-face card-back">
+                  <span class="card-label">Answer</span>
+                  <div class="card-main">
+                    <ul class="card-answer" id="cardAnswer"></ul>
+                  </div>
+                  <div class="card-footer">
+                    <span id="backReference">Reference: PDF page 1</span>
+                    <span id="backCardId">Card #1</span>
+                  </div>
+                </section>
+              </article>
+            </div>
+
+            <p class="study-note">
+              Keyboard shortcuts: <strong>Space</strong> flips, <strong>Left/Right</strong> move between cards,
+              <strong>O</strong> opens the overview.
+            </p>
+
+            <div class="controls">
+              <button id="prevBtn" class="button-secondary" type="button">Previous</button>
+              <button id="flipBtn" class="button-accent" type="button">Show answer</button>
+              <button id="nextBtn" class="button-secondary" type="button">Next</button>
+              <button id="shuffleBtn" type="button">Shuffle deck</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel reference-panel">
+          <div class="panel-content">
+            <div class="reference-head">
+              <div>
+                <h2>Slide Reference</h2>
+                <p>The current card now shows the extracted lecture slide as a JPG so you can keep the visual context without relying on the PDF viewer.</p>
+              </div>
+              <div class="reference-actions">
+                <button id="zoomSlideBtn" class="button-secondary" type="button">Expand slide</button>
+                <a id="openSlideBtn" class="button-link" href="slides/slide-01.jpg" target="_blank" rel="noopener noreferrer">Open JPG</a>
+                <a id="openPdfBtn" class="button-link button-secondary" href="05_Authentication.pdf" target="_blank" rel="noopener noreferrer">Open PDF page</a>
+              </div>
+            </div>
+
+            <div class="reference-box">
+              <strong id="referenceTitle">Current source</strong>
+              <p id="referenceText">PDF page 1</p>
+            </div>
+
+            <div class="slide-frame">
+              <img
+                id="slideImage"
+                class="slide-image"
+                src="slides/slide-01.jpg"
+                alt="Authentication slide preview"
+              />
+            </div>
+
+            <p class="preview-fallback">
+              The image preview uses the first referenced slide for each card. If you want the exact original PDF page instead, use the PDF button above.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="overviewSection" class="panel overview-panel hidden">
+      <div class="panel-content">
+        <div class="overview-head">
+          <div>
+            <h2>All Cards</h2>
+            <p>Search by topic, question, answer text, or slide reference and jump back into study mode from any card.</p>
+          </div>
+          <div class="overview-tools">
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="Search cards, topics, answers, pages..."
+              aria-label="Search cards"
+            />
+          </div>
+        </div>
+
+        <div id="overviewStats" class="overview-stats"></div>
+        <div id="overviewList" class="overview-list"></div>
+      </div>
+    </section>
+
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Expanded slide preview">
+      <div class="lightbox-inner">
+        <div class="lightbox-head">
+          <strong id="lightboxTitle">Lecture slide</strong>
+          <button id="closeLightboxBtn" class="button-secondary" type="button">Close</button>
+        </div>
+        <div class="lightbox-image-wrap">
+          <img id="lightboxImage" class="lightbox-image" src="slides/slide-01.jpg" alt="Expanded lecture slide preview" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cards = [
+      {
+        id: 1,
+        topic: "Fundamentals",
+        question: "What is identification in the lecture's terminology?",
+        answer: [
+          "Identification is the process of stating the identity of a person by giving distinguishing information.",
+          "In the physical world this can be name, surname, place of birth, and date of birth.",
+          "In digital systems it can be an email address, a chosen username, or an automatically assigned user name."
+        ],
+        ref: "PDF page 2",
+        previewPage: 2
+      },
+      {
+        id: 2,
+        topic: "Fundamentals",
+        question: "What is authentication, and which examples does the lecture give?",
+        answer: [
+          "Authentication is the act of verifying the identity of a person.",
+          "In the physical world this can mean comparing data with an identity card.",
+          "In digital systems examples include passwords, biometrics, certificate verification, and similar checks."
+        ],
+        ref: "PDF page 3",
+        previewPage: 3
+      },
+      {
+        id: 3,
+        topic: "Fundamentals",
+        question: "Which steps are involved when a user accesses an IT system?",
+        answer: [
+          "Identification: the user provides identity information and evidence supporting it.",
+          "Authentication: the system verifies the correctness of the provided identifying data.",
+          "Authorisation: after successful authentication, the system grants the requested access."
+        ],
+        ref: "PDF page 4",
+        previewPage: 4
+      },
+      {
+        id: 4,
+        topic: "Fundamentals",
+        question: "What are the three classes of authentication methods?",
+        answer: [
+          "Knowledge: something only the user knows, such as a password, PIN, or security answer.",
+          "Ownership: something the user possesses, such as a smartcard, token, certificate, or authenticator app.",
+          "Inherence: something the user is, such as a fingerprint, face, iris, or other biometric trait."
+        ],
+        ref: "PDF page 5",
+        previewPage: 5
+      },
+      {
+        id: 5,
+        topic: "Passwords",
+        question: "What does the lecture say password-based authentication security mainly depends on?",
+        answer: [
+          "The user registers with a username and password, and login tests knowledge of that password.",
+          "Security depends crucially on the secrecy and quality of the password.",
+          "It also depends on how the password is stored and how it is transmitted."
+        ],
+        ref: "PDF page 9",
+        previewPage: 9
+      },
+      {
+        id: 6,
+        topic: "Passwords",
+        question: "What are the main attack vectors against passwords?",
+        answer: [
+          "Guessing the correct password, for example by social engineering or trial and error.",
+          "Interception during password entry or transmission.",
+          "Theft of the password list stored on the target system."
+        ],
+        ref: "PDF page 10",
+        previewPage: 10
+      },
+      {
+        id: 7,
+        topic: "Passwords",
+        question: "What is the difference between offline and online password attacks?",
+        answer: [
+          "Offline attacks happen after the attacker obtains the password list and tries to recover stored passwords locally.",
+          "Online attacks interact directly with the target service, for example through its login form.",
+          "The lecture highlights dictionary-based attacks and brute-force attacks as common cracking strategies."
+        ],
+        ref: "PDF page 11",
+        previewPage: 11
+      },
+      {
+        id: 8,
+        topic: "Passwords",
+        question: "How do dictionary-based password attacks work, and why are they effective?",
+        answer: [
+          "The attacker prepares or downloads a list of commonly used passwords, often from leaked credentials.",
+          "They may extend the list with user-related words and predictable variations such as numbers or letter substitutions.",
+          "The attack works because many users choose weak or predictable passwords."
+        ],
+        ref: "PDF page 12",
+        previewPage: 12
+      },
+      {
+        id: 9,
+        topic: "Passwords",
+        question: "How do brute-force attacks work, and what determines whether they are practical?",
+        answer: [
+          "A brute-force attack systematically tests all possible passwords.",
+          "It is always possible in theory, but in practice it is mainly realistic for offline attacks.",
+          "Feasibility depends on password length, alphabet size, attacker resources, and the number of guesses that can be tried per second."
+        ],
+        ref: "PDF page 13",
+        previewPage: 13
+      },
+      {
+        id: 10,
+        topic: "Passwords",
+        question: "Why is storing passwords in cleartext or reversible encrypted form a bad idea?",
+        answer: [
+          "If passwords are stored in cleartext and the list leaks, all users are immediately compromised.",
+          "If passwords are encrypted, the system still needs the decryption key for login.",
+          "If an attacker steals both the list and the key, all passwords can be recovered."
+        ],
+        ref: "PDF page 14",
+        previewPage: 14
+      },
+      {
+        id: 11,
+        topic: "Passwords",
+        question: "How should password storage with hash functions work?",
+        answer: [
+          "The system stores only the hash of the user's password, computed with a cryptographic hash function.",
+          "During login, the user submits the password and the system hashes it again.",
+          "Authentication succeeds if the newly computed hash matches the stored hash."
+        ],
+        ref: "PDF page 15",
+        previewPage: 15
+      },
+      {
+        id: 12,
+        topic: "Passwords",
+        question: "If password hashes leak, what can attackers still do?",
+        answer: [
+          "They can run offline dictionary or brute-force attacks by hashing guesses and comparing them with the stolen hashes.",
+          "These attacks are easy to automate with cracking tools such as John the Ripper or hashcat.",
+          "If the same hash function is reused, attackers may also use rainbow tables that map common inputs to hashes."
+        ],
+        ref: "PDF page 16",
+        previewPage: 16
+      },
+      {
+        id: 13,
+        topic: "Passwords",
+        question: "What are salt and pepper in password storage?",
+        answer: [
+          "Both are random strings concatenated to the password before hashing.",
+          "The salt is different for every user and is stored together with the password data.",
+          "The pepper is a shared secret for all users and should be stored outside the password list, for example in a hardware security module."
+        ],
+        ref: "PDF page 17",
+        previewPage: 17
+      },
+      {
+        id: 14,
+        topic: "Passwords",
+        question: "Why do salt and pepper improve password security?",
+        answer: [
+          "Salting makes rainbow tables impractical because attackers would need separate precomputed tables for each possible salt.",
+          "Salting also hides password reuse because identical passwords produce different hashes when salts differ.",
+          "A secret pepper can make even a single weak password hash infeasible to crack, but only if the pepper stays secret."
+        ],
+        ref: "PDF page 18",
+        previewPage: 18
+      },
+      {
+        id: 15,
+        topic: "Passwords",
+        question: "What is cascade hashing, and why is it used?",
+        answer: [
+          "Cascade hashing repeats the hash computation many times instead of hashing only once.",
+          "The lecture suggests iteration counts roughly between 100,000 and one million.",
+          "This adds only a small delay for legitimate login, but multiplies the cost of offline guessing attacks."
+        ],
+        ref: "PDF page 19",
+        previewPage: 19
+      },
+      {
+        id: 16,
+        topic: "Passwords",
+        question: "What is PBKDF2 and which parameters define it?",
+        answer: [
+          "PBKDF2 is a password-based key derivation function that derives a cryptographic key from a password.",
+          "For authentication, the derived key can act like the stored password hash.",
+          "Its parameters are a pseudorandom function such as HMAC, the password, a salt, an iteration count, and the desired key size."
+        ],
+        ref: "PDF pages 20-21",
+        previewPage: 20
+      },
+      {
+        id: 17,
+        topic: "Passwords",
+        question: "Why are modern functions like scrypt, Argon2, and yescrypt often preferred over PBKDF2?",
+        answer: [
+          "PBKDF2 can slow down computation, but it uses little memory and is therefore easy to parallelise.",
+          "Attackers can exploit GPUs or ASICs for highly parallel offline attacks against low-memory schemes.",
+          "Memory-hard functions increase memory requirements, so large-scale parallel attacks need either a lot of memory or expensive recomputation."
+        ],
+        ref: "PDF page 22",
+        previewPage: 22
+      },
+      {
+        id: 18,
+        topic: "Passwords",
+        question: "How are password hashes stored in UNIX or Linux according to the lecture?",
+        answer: [
+          "Credentials are stored in /etc/shadow, one line per user, with fields separated by colons.",
+          "The password field commonly looks like $id$rounds=xxx$salt$hashedpwd$.",
+          "The id identifies the algorithm, rounds is an optional iteration count, and the salt is randomly generated per user."
+        ],
+        ref: "PDF page 23",
+        previewPage: 23
+      },
+      {
+        id: 19,
+        topic: "Passwords",
+        question: "Which countermeasures can a login system use against online password attacks?",
+        answer: [
+          "Add delays after failed attempts, increasing them when repeated failures occur.",
+          "Lock the account after too many wrong guesses, even though that can be abused for denial of service.",
+          "Require proof of human interaction such as a CAPTCHA or strengthen login with multi-factor authentication."
+        ],
+        ref: "PDF page 24",
+        previewPage: 24
+      },
+      {
+        id: 20,
+        topic: "Passwords",
+        question: "What are the lecture's main strategies for good password security?",
+        answer: [
+          "Use sufficiently long passwords; the slide mentions that NIST suggests not shorter than 8 characters.",
+          "Use a broad alphabet and avoid a single common word so dictionary and brute-force attacks become harder.",
+          "Reuse should be avoided across services, and password managers should be used for storage."
+        ],
+        ref: "PDF page 25",
+        previewPage: 25
+      },
+      {
+        id: 21,
+        topic: "Passwords",
+        question: "Which kinds of password managers are presented, and what is their tradeoff?",
+        answer: [
+          "Desktop password managers store encrypted passwords in a local file and derive the key from a master password.",
+          "Their downside is awkward use across multiple devices because the file must be copied and synchronised.",
+          "Cloud-based managers sync automatically, but their overall security depends strongly on the specific provider and design."
+        ],
+        ref: "PDF page 28",
+        previewPage: 28
+      },
+      {
+        id: 22,
+        topic: "Password Recovery & Theft",
+        question: "Which common password theft techniques are covered, and what basic defense matches each?",
+        answer: [
+          "Shoulder surfing steals credentials by observing login in public; reduce exposure of screens and keyboards.",
+          "Keyloggers record keystrokes; defense relies on malware protection and keeping devices trustworthy.",
+          "Phishing tricks victims into fake communication or fake websites; verify sender identity and URLs carefully.",
+          "Network interception is trivial when passwords are sent in cleartext; always use encrypted channels such as TLS."
+        ],
+        ref: "PDF pages 30-33",
+        previewPage: 30
+      },
+      {
+        id: 23,
+        topic: "Password Recovery & Theft",
+        question: "How does Have I Been Pwned check whether a password appeared in breaches without sending the full password?",
+        answer: [
+          "The provided password is hashed in the browser before anything is sent.",
+          "Only the first 5 hexadecimal characters of the SHA-1 hash are used to query the service.",
+          "The browser-side JavaScript then compares the full local hash with the returned hash suffixes."
+        ],
+        ref: "PDF page 35",
+        previewPage: 35
+      },
+      {
+        id: 24,
+        topic: "Password Recovery & Theft",
+        question: "Why does the lecture say forced password rotation is usually a bad idea?",
+        answer: [
+          "Its goal is to reduce the time window for successful brute-force attacks by shortening password lifetime.",
+          "In practice many users do not use password managers and cope by writing passwords down or making only weak modifications.",
+          "Because of this usability problem, the lecture notes that NIST advises against enforcing password rotation."
+        ],
+        ref: "PDF page 36",
+        previewPage: 36
+      },
+      {
+        id: 25,
+        topic: "Password Recovery & Theft",
+        question: "Why are security questions a weak password recovery mechanism?",
+        answer: [
+          "They often ask for facts about a user's life, such as a teacher's name or a parent's surname.",
+          "Strangers can often discover those answers through social engineering or social networks.",
+          "The lecture recommends deactivating this mechanism whenever possible."
+        ],
+        ref: "PDF page 37",
+        previewPage: 37
+      },
+      {
+        id: 26,
+        topic: "OTP & Tokens",
+        question: "What is a one-time password, and what problem is it meant to solve?",
+        answer: [
+          "A one-time password is an authentication value that can be used only once.",
+          "This prevents replay attacks, although interception can still be a problem if the first use is captured.",
+          "OTPs may be precomputed or generated on demand and are often used for security-critical actions or as part of multi-factor authentication."
+        ],
+        ref: "PDF page 39",
+        previewPage: 39
+      },
+      {
+        id: 27,
+        topic: "OTP & Tokens",
+        question: "How do TAN lists work?",
+        answer: [
+          "The passwords are precomputed and delivered to the user through a secure channel such as postal mail.",
+          "They are typically used as a second factor to confirm security-critical operations.",
+          "A system may ask for a specific unused TAN or accept any still-unused TAN from the list, which is limited in size."
+        ],
+        ref: "PDF page 40",
+        previewPage: 40
+      },
+      {
+        id: 28,
+        topic: "OTP & Tokens",
+        question: "How do OTP generators compute and validate codes?",
+        answer: [
+          "The user side and server side both derive an OTP on the fly using cryptography and a user-specific secret.",
+          "The OTP value usually depends on the current time, and it can be computed by hash-based or symmetric-encryption-based schemes.",
+          "The server validates by computing multiple recent OTPs and accepting a match in the allowed time window."
+        ],
+        ref: "PDF pages 41-42",
+        previewPage: 41
+      },
+      {
+        id: 29,
+        topic: "OTP & Tokens",
+        question: "What is a mobile TAN, and what does it prove?",
+        answer: [
+          "A mobile TAN is an OTP sent by SMS to the user's registered phone number.",
+          "Knowledge of the received OTP proves possession of the user's SIM card.",
+          "The lecture notes that phone number changes should require proof of control over the old number or support intervention."
+        ],
+        ref: "PDF page 43",
+        previewPage: 43
+      },
+      {
+        id: 30,
+        topic: "OTP & Tokens",
+        question: "What is the idea of challenge-response authentication, and which variants are shown?",
+        answer: [
+          "The server sends a challenge that includes randomness and may also include operation-specific data.",
+          "The user computes a response with an authenticator app or another device, proving possession of a secret or key.",
+          "The lecture shows hash-based, symmetric-encryption-based, and digital-signature-based variants."
+        ],
+        ref: "PDF pages 44-45",
+        previewPage: 44
+      },
+      {
+        id: 31,
+        topic: "OTP & Tokens",
+        question: "Which types of hardware authentication tokens are described, and what are their main pros and cons?",
+        answer: [
+          "Disconnected tokens display authentication data and can work as OTP generators.",
+          "Connected tokens plug in via USB, NFC, Bluetooth, or a reader and can support OTP, challenge-response, or WebAuthn.",
+          "Advantages are that users may not need to remember secrets and password reuse damage is reduced in MFA, while disadvantages are cost, the need to carry the device, and loss or theft risk."
+        ],
+        ref: "PDF pages 46-47",
+        previewPage: 46
+      },
+      {
+        id: 32,
+        topic: "Biometrics",
+        question: "What is the difference between passive and active biometrics?",
+        answer: [
+          "Passive biometrics rely on bodily traits such as fingerprint, face, retina or iris, hand geometry, palm veins, or DNA.",
+          "Active biometrics rely on behaviour such as voice, keystroke dynamics, signature, lips movement, mouse movement, or gait.",
+          "Both classes use biological or behavioural characteristics for authentication."
+        ],
+        ref: "PDF page 49",
+        previewPage: 49
+      },
+      {
+        id: 33,
+        topic: "Biometrics",
+        question: "Which characteristics should a good biometric trait have?",
+        answer: [
+          "Universality, meaning every user should possess the trait.",
+          "Uniqueness and measurability, so individuals can be distinguished and the feature can be captured quantitatively.",
+          "Permanence, unforgeability, and good performance, meaning the trait remains stable, is hard to imitate, and can be measured quickly and accurately."
+        ],
+        ref: "PDF pages 50-51",
+        previewPage: 50
+      },
+      {
+        id: 34,
+        topic: "Biometrics",
+        question: "What do FAR, FRR, and equal error rate mean in biometrics?",
+        answer: [
+          "FAR, false acceptance rate, measures security by tracking how many impostor attempts are wrongly accepted.",
+          "FRR, false rejection rate, measures usability by tracking how many legitimate attempts are wrongly rejected.",
+          "The equal error rate is the compromise point where FAR equals FRR."
+        ],
+        ref: "PDF pages 52-53",
+        previewPage: 52
+      },
+      {
+        id: 35,
+        topic: "Biometrics",
+        question: "How can biometric systems be attacked, and what are their main strengths and weaknesses?",
+        answer: [
+          "Examples of attacks include photos, masks, 3D reconstructions, or artificial fingers built from stolen biometric traces.",
+          "Liveness detection can defend against this, for example by measuring blood flow or pupil movement.",
+          "Biometrics avoid memorisation and cannot be forgotten, but they raise privacy issues, can suffer reliability problems, and are difficult or impossible to revoke once compromised."
+        ],
+        ref: "PDF pages 54-55",
+        previewPage: 54
+      },
+      {
+        id: 36,
+        topic: "MFA & Federation",
+        question: "What counts as multi-factor authentication, and what does not?",
+        answer: [
+          "Multi-factor authentication combines methods from different classes: knowledge, ownership, and inherence.",
+          "Examples include password plus hardware-token OTP, or face recognition plus an authenticator app.",
+          "Password plus PIN is not MFA because both factors belong to the same knowledge class."
+        ],
+        ref: "PDF page 57",
+        previewPage: 57
+      },
+      {
+        id: 37,
+        topic: "MFA & Federation",
+        question: "What is risk-based authentication?",
+        answer: [
+          "The required authentication steps are chosen dynamically depending on the risk of the situation.",
+          "The lecture mentions trustworthiness of the user, criticality of the operation, access conditions such as location, and the user's habits.",
+          "Low-risk actions may need only a password, while unusual or high-value actions may trigger stronger factors."
+        ],
+        ref: "PDF page 58",
+        previewPage: 58
+      },
+      {
+        id: 38,
+        topic: "MFA & Federation",
+        question: "What is single sign-on, and which standards or flows are mentioned?",
+        answer: [
+          "Single sign-on lets a service provider delegate authentication to an external identity provider.",
+          "The lecture mentions OpenID Connect, based on OAuth 2.0, and SAML as common standards.",
+          "For OpenID Connect, the slide lists the authorisation code flow, implicit flow, and hybrid flow."
+        ],
+        ref: "PDF page 60",
+        previewPage: 60
+      },
+      {
+        id: 39,
+        topic: "MFA & Federation",
+        question: "What are the main steps of the OpenID Connect authorisation code flow shown in the slides?",
+        answer: [
+          "The user chooses to authenticate with an identity provider at the service provider.",
+          "The user is redirected to the identity provider with the service identifier and return URL, then authenticates there.",
+          "The user returns with an authorisation code, and the service provider exchanges that code with the identity provider for an identity token containing user data."
+        ],
+        ref: "PDF pages 61-66",
+        previewPage: 61
+      },
+      {
+        id: 40,
+        topic: "MFA & Federation",
+        question: "What are the main advantages and disadvantages of single sign-on?",
+        answer: [
+          "Advantages include storing credentials only at the identity provider, remembering only one credential set, and sparing service providers from implementing their own authentication.",
+          "Identity providers can also offer multiple authentication methods centrally.",
+          "The main disadvantages are a single point of failure and the fact that stolen identity-provider credentials can compromise every linked service-provider account."
+        ],
+        ref: "PDF page 67",
+        previewPage: 67
+      }
+    ];
+
+    const state = {
+      order: cards.map((_, index) => index),
+      currentPosition: 0,
+      showAnswer: false,
+      shuffleActive: false,
+      view: "study"
+    };
+
+    const flashcard = document.getElementById("flashcard");
+    const cardQuestion = document.getElementById("cardQuestion");
+    const cardAnswer = document.getElementById("cardAnswer");
+    const progressChip = document.getElementById("progressChip");
+    const topicChip = document.getElementById("topicChip");
+    const referenceChip = document.getElementById("referenceChip");
+    const frontCardId = document.getElementById("frontCardId");
+    const backCardId = document.getElementById("backCardId");
+    const backReference = document.getElementById("backReference");
+    const referenceTitle = document.getElementById("referenceTitle");
+    const referenceText = document.getElementById("referenceText");
+    const slideFrame = document.querySelector(".slide-frame");
+    const slideImage = document.getElementById("slideImage");
+    const zoomSlideBtn = document.getElementById("zoomSlideBtn");
+    const openSlideBtn = document.getElementById("openSlideBtn");
+    const openPdfBtn = document.getElementById("openPdfBtn");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+    const flipBtn = document.getElementById("flipBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const studySection = document.getElementById("studySection");
+    const overviewSection = document.getElementById("overviewSection");
+    const studyViewBtn = document.getElementById("studyViewBtn");
+    const overviewViewBtn = document.getElementById("overviewViewBtn");
+    const overviewStats = document.getElementById("overviewStats");
+    const overviewList = document.getElementById("overviewList");
+    const searchInput = document.getElementById("searchInput");
+    const totalCardsTop = document.getElementById("totalCardsTop");
+    const currentCardTop = document.getElementById("currentCardTop");
+    const topicCountTop = document.getElementById("topicCountTop");
+
+    function getCurrentCard() {
+      return cards[state.order[state.currentPosition]];
+    }
+
+    function pdfUrl(page) {
+      return `05_Authentication.pdf#page=${page}&view=FitH`;
+    }
+
+    function slideImageUrl(page) {
+      return `slides/slide-${String(page).padStart(2, "0")}.jpg`;
+    }
+
+    function shuffleIndices(indices) {
+      const shuffled = [...indices];
+      for (let i = shuffled.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
+    function renderCard() {
+      const card = getCurrentCard();
+      const currentSlideUrl = slideImageUrl(card.previewPage);
+      cardQuestion.textContent = card.question;
+      cardAnswer.innerHTML = card.answer.map((line) => `<li>${line}</li>`).join("");
+      progressChip.textContent = `Card ${state.currentPosition + 1} / ${cards.length}`;
+      topicChip.textContent = card.topic;
+      referenceChip.textContent = card.ref;
+      frontCardId.textContent = `Card #${card.id}`;
+      backCardId.textContent = `Card #${card.id}`;
+      backReference.textContent = `Reference: ${card.ref}`;
+      referenceTitle.textContent = `Card #${card.id}: ${card.topic}`;
+      referenceText.textContent = `${card.ref} | JPG preview slide ${card.previewPage}`;
+      currentCardTop.textContent = `${state.currentPosition + 1} / ${cards.length}`;
+      slideImage.src = currentSlideUrl;
+      slideImage.alt = `Lecture slide ${card.previewPage} for card ${card.id}`;
+      openSlideBtn.href = currentSlideUrl;
+      lightboxImage.src = currentSlideUrl;
+      lightboxImage.alt = `Expanded lecture slide ${card.previewPage} for card ${card.id}`;
+      lightboxTitle.textContent = `Slide ${card.previewPage} | Card #${card.id}`;
+      openPdfBtn.href = pdfUrl(card.previewPage);
+      flashcard.classList.toggle("is-flipped", state.showAnswer);
+      flipBtn.textContent = state.showAnswer ? "Hide answer" : "Show answer";
+      prevBtn.disabled = state.currentPosition === 0;
+      nextBtn.disabled = state.currentPosition === cards.length - 1;
+    }
+
+    function goToPosition(position) {
+      const nextPosition = Math.max(0, Math.min(position, cards.length - 1));
+      state.currentPosition = nextPosition;
+      state.showAnswer = false;
+      renderCard();
+    }
+
+    function flipCard() {
+      state.showAnswer = !state.showAnswer;
+      renderCard();
+    }
+
+    function openLightbox() {
+      lightbox.classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add("hidden");
+    }
+
+    function toggleShuffle() {
+      const currentCardIndex = state.order[state.currentPosition];
+      if (state.shuffleActive) {
+        state.order = cards.map((_, index) => index);
+        state.shuffleActive = false;
+        shuffleBtn.textContent = "Shuffle deck";
+      } else {
+        state.order = shuffleIndices(cards.map((_, index) => index));
+        state.shuffleActive = true;
+        shuffleBtn.textContent = "Original order";
+      }
+      state.currentPosition = state.order.indexOf(currentCardIndex);
+      state.showAnswer = false;
+      renderCard();
+    }
+
+    function setView(viewName) {
+      state.view = viewName;
+      const isStudy = viewName === "study";
+      studySection.classList.toggle("hidden", !isStudy);
+      overviewSection.classList.toggle("hidden", isStudy);
+      studyViewBtn.className = isStudy ? "button-active" : "button-secondary";
+      overviewViewBtn.className = isStudy ? "button-secondary" : "button-active";
+      if (!isStudy) {
+        searchInput.focus();
+      }
+    }
+
+    function filterCards(query) {
+      const normalised = query.trim().toLowerCase();
+      if (!normalised) {
+        return cards;
+      }
+
+      return cards.filter((card) => {
+        const haystack = [
+          card.topic,
+          card.question,
+          card.ref,
+          ...card.answer
+        ].join(" ").toLowerCase();
+        return haystack.includes(normalised);
+      });
+    }
+
+    function renderOverview() {
+      const filteredCards = filterCards(searchInput.value);
+      const totalTopics = new Set(filteredCards.map((card) => card.topic)).size;
+
+      overviewStats.innerHTML = [
+        `<span class="mini-chip">${filteredCards.length} matching card${filteredCards.length === 1 ? "" : "s"}</span>`,
+        `<span class="mini-chip">${cards.length} total cards</span>`,
+        `<span class="mini-chip">${totalTopics} topic group${totalTopics === 1 ? "" : "s"}</span>`
+      ].join("");
+
+      if (!filteredCards.length) {
+        overviewList.innerHTML = '<p class="empty-state">No cards match your search.</p>';
+        return;
+      }
+
+      overviewList.innerHTML = filteredCards.map((card) => `
+        <article class="overview-card">
+          <div class="overview-top">
+            <span class="mini-chip">#${card.id}</span>
+            <span class="mini-chip">${card.topic}</span>
+            <span class="mini-chip">${card.ref}</span>
+          </div>
+          <h3>${card.question}</h3>
+          <ul>
+            ${card.answer.map((line) => `<li>${line}</li>`).join("")}
+          </ul>
+          <div>
+            <button class="button-secondary" type="button" data-open-card="${card.id}">Open this card</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openCardById(cardId) {
+      const cardIndex = cards.findIndex((card) => card.id === cardId);
+      if (cardIndex === -1) {
+        return;
+      }
+      const positionInCurrentOrder = state.order.indexOf(cardIndex);
+      state.currentPosition = positionInCurrentOrder === -1 ? cardIndex : positionInCurrentOrder;
+      state.showAnswer = false;
+      setView("study");
+      renderCard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    flashcard.addEventListener("click", flipCard);
+    slideFrame.addEventListener("click", openLightbox);
+    zoomSlideBtn.addEventListener("click", openLightbox);
+    closeLightboxBtn.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+    flipBtn.addEventListener("click", flipCard);
+    prevBtn.addEventListener("click", () => goToPosition(state.currentPosition - 1));
+    nextBtn.addEventListener("click", () => goToPosition(state.currentPosition + 1));
+    shuffleBtn.addEventListener("click", toggleShuffle);
+    studyViewBtn.addEventListener("click", () => setView("study"));
+    overviewViewBtn.addEventListener("click", () => {
+      setView("overview");
+      renderOverview();
+    });
+
+    searchInput.addEventListener("input", renderOverview);
+
+    overviewList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-open-card]");
+      if (!button) {
+        return;
+      }
+      openCardById(Number(button.dataset.openCard));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.target.matches("input, textarea")) {
+        return;
+      }
+
+      if (event.code === "Space") {
+        event.preventDefault();
+        flipCard();
+      } else if (event.key === "Escape") {
+        closeLightbox();
+      } else if (event.key === "ArrowRight" && state.view === "study") {
+        goToPosition(state.currentPosition + 1);
+      } else if (event.key === "ArrowLeft" && state.view === "study") {
+        goToPosition(state.currentPosition - 1);
+      } else if (event.key.toLowerCase() === "o") {
+        setView("overview");
+        renderOverview();
+      }
+    });
+
+    totalCardsTop.textContent = String(cards.length);
+    topicCountTop.textContent = String(new Set(cards.map((card) => card.topic)).size);
+    renderCard();
+    renderOverview();
+  </script>
+</body>
+</html>
